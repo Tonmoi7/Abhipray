@@ -1,12 +1,16 @@
-
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
 
-export default defineConfig({
-  base: '/Abhipray/',
-  devtools: {
-    apply: 'serve',
-  },
-  plugins: [react(), tailwindcss()],
-})
+export default defineConfig(({ command }) => ({
+  // Use /Abhipray/ for GitHub project pages.
+  // Use / when deploying to a custom domain.
+  base: command === 'build'
+    ? (process.env.GITHUB_PAGES === 'true' ? '/Abhipray/' : '/')
+    : '/',
+
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+}))

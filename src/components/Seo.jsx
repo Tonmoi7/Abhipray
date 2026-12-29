@@ -31,7 +31,7 @@ export default function Seo() {
       tag.setAttribute(attribute, value)
     }
     setMeta('meta[name="description"]', 'name', 'description')
-    document.head.querySelector('meta[name="description"]').setAttribute('content', description)
+    document.head.querySelector('meta[property="og:image"]').setAttribute('content', new URL(product?.image ?? `${import.meta.env.BASE_URL}images/hero-mekhela.jpg`, window.location.origin).href)
     setMeta('meta[property="og:title"]', 'property', 'og:title')
     document.head.querySelector('meta[property="og:title"]').setAttribute('content', title)
     setMeta('meta[property="og:description"]', 'property', 'og:description')

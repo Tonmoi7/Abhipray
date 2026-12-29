@@ -51,7 +51,12 @@ export function HomePage() {
   const { catalog, categoryList } = useStore()
   return <div className="home-page">
     <section className="hero">
-      <img className="hero-image" src="/images/hero-mekhela.jpg" alt="Assamese woman wearing a traditional Muga silk Mekhela Sador" fetchPriority="high" />
+     <img
+  className="hero-image"
+  src={`${import.meta.env.BASE_URL}images/hero-mekhela.jpg`}
+  alt="Assamese woman wearing a traditional Muga silk Mekhela Sador"
+  fetchPriority="high"
+/>
       <div className="hero-overlay" />
       <div className="hero-content"><span className="eyebrow">The Elegance of Assam, Woven with Love</span><h1>Tradition Woven Into Elegance.</h1><p>Discover the timeless beauty of Assamese handloom and ethnic fashion.</p>
         <div className="hero-buttons"><Link className="button-primary" to="/shop">Explore Collection</Link><Link className="button-secondary" to="/shop?category=mekhela">Shop Now</Link></div>

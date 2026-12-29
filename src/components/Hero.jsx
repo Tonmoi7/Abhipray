@@ -1,11 +1,12 @@
 import './Hero.css'
+import { localImages } from '../lib/images'
 
 function Hero() {
   return (
     <section className="stitch-hero" id="home">
       <img
         className="stitch-hero-image"
-       src="/images/hero-mekhela.jpg"
+        src={localImages.hero}
         alt="Assamese woman wearing a traditional golden Muga silk Mekhela Sador"
       />
 
