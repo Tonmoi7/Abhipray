@@ -1,0 +1,913 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABHIPRAY — The Elegance of Assam, Woven with Love</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-white': '#FAF9F6',
+        'deep-maroon': '#702C35',
+        'assamese-red': '#A83232',
+        'muted-gold': '#B89B5E',
+        'charcoal-black': '#242424',
+        'success': '#2E6F40',
+        'warning': '#9A6700',
+        'error': '#BA1A1A',
+        'light-primary': '#702C35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#591A24',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#3D0510',
+        'light-secondary': '#A83232',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#B89B5E',
+        'light-on-tertiary': '#261A00',
+        'light-surface': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F0EF',
+        'light-surface-container': '#ECE8E5',
+        'light-on-surface': '#242424',
+        'light-on-surface-muted': '#5F5E5E',
+        'light-outline': '#D9C1C2',
+        'light-outline-subtle': '#E4E2E1',
+        'light-inverse-surface': '#242424',
+        'light-inverse-on-surface': '#FAF9F6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '88px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col pb-16 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 lg:px-page-margin h-20 flex items-center justify-between gap-4">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+
+        <!-- Brand Wordmark -->
+        <a href="#top" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.25"></path>
+            <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" stroke="#B89B5E" stroke-width="1.25"></path>
+            <circle cx="12" cy="12" r="1.5" fill="#A83232"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm tracking-widest text-light-on-surface uppercase" data-design-text-token="headline-sm">ABHIPRAY</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="#top" class="font-label text-label-md uppercase tracking-wider text-light-primary border-b border-light-primary pb-1" data-design-text-token="label-md">Home</a>
+          <a href="#signature-collection" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change pb-1" data-design-text-token="label-md">Shop</a>
+          <a href="#categories" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change pb-1" data-design-text-token="label-md">Mekhela Sador</a>
+          <a href="#categories" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change pb-1" data-design-text-token="label-md">Sarees</a>
+          <a href="#categories" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change pb-1" data-design-text-token="label-md">Kurtis</a>
+          <a href="#cultural-story" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change pb-1" data-design-text-token="label-md">About Us</a>
+        </nav>
+
+        <!-- Utility Icons -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search collections" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="My Account" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="relative hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span id="wishlist-count" class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <nav id="mobile-drawer" hidden aria-label="Mobile Navigation" class="lg:hidden border-t border-light-outline-subtle bg-light-surface px-4 py-5 flex flex-col gap-4">
+        <a href="#top" class="font-label text-label-lg uppercase tracking-wider text-light-primary" data-design-text-token="label-lg">Home</a>
+        <a href="#signature-collection" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface" data-design-text-token="label-lg">Shop</a>
+        <a href="#categories" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface" data-design-text-token="label-lg">Mekhela Sador</a>
+        <a href="#categories" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface" data-design-text-token="label-lg">Sarees</a>
+        <a href="#categories" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface" data-design-text-token="label-lg">Kurtis</a>
+        <a href="#cultural-story" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface" data-design-text-token="label-lg">About Us</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- B. Hero Section -->
+      <section class="relative w-full min-h-[540px] lg:min-h-[680px] flex items-end bg-light-inverse-surface overflow-hidden">
+        <img src="/images/Traditional Muga Mekhela Sador.png" alt="Assamese woman draped in a handwoven golden Muga and deep maroon silk Mekhela Sador" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-black/85 via-charcoal-black/45 to-transparent"></div>
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 lg:px-page-margin py-12 lg:py-16">
+          <div class="max-w-xl flex flex-col gap-4">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-inverse-on-surface" data-design-text-token="label-md">The Elegance of Assam, Woven with Love</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-inverse-on-surface text-balance">Tradition Woven Into Elegance.</h1>
+            <p class="font-body text-body-lg text-light-inverse-on-surface/90 text-pretty max-w-prose" data-design-text-token="body-lg">
+              Discover the timeless beauty of Assamese handloom and ethnic fashion.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#signature-collection" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-inverse-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Collection</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#categories" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-6 py-3 rounded-sm border border-light-inverse-on-surface bg-transparent text-light-inverse-on-surface font-label text-label-lg uppercase tracking-wider hover:bg-light-inverse-on-surface hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-inverse-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Shop Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Shop by Category -->
+      <section id="categories" class="max-w-7xl mx-auto px-4 lg:px-page-margin py-section-md lg:py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-light-outline-subtle">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Curated Silks &amp; Silhouettes</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Shop by Category</h2>
+          </div>
+          <a href="#signature-collection" class="inline-flex items-center gap-1.5 font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-md">
+            <span>View All Collections</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 items-stretch">
+          <!-- Category 1 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Mekhela Sador.png" alt="Mekhela Sador" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Mekhela Sador</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Traditional two-piece drapes</p>
+          </a>
+
+          <!-- Category 2 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Assamese Silk Sarees.png" alt="Assamese Silk Sarees" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Assamese Silk Sarees</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Handwoven heirloom weaves</p>
+          </a>
+
+          <!-- Category 3 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Pat Silk Collection.png" alt="Pat Silk Collection" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Pat Silk Collection</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Lustrous ivory mulberry silk</p>
+          </a>
+
+          <!-- Category 4 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Muga Silk Collection.png" alt="Muga Silk Collection" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Muga Silk Collection</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Assam&#39;s GI-tagged golden silk</p>
+          </a>
+
+          <!-- Category 5 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Eri Silk Ethnic Collection.png" alt="Eri Silk Collection" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Eri Silk Collection</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Warm, breathable Ahimsa silk</p>
+          </a>
+
+          <!-- Category 6 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Traditional Blouses.png" alt="Traditional Blouses" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Traditional Blouses</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Tailored silk &amp; motif borders</p>
+          </a>
+
+          <!-- Category 7 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Ethnic Kurtis.png" alt="Ethnic Kurtis" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Ethnic Kurtis</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Contemporary Assamese everyday wear</p>
+          </a>
+
+          <!-- Category 8 -->
+          <a href="#signature-collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+              <img src="/images/Traditional Accessories.png" alt="Traditional Accessories" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Traditional Accessories</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5" data-design-text-token="body-sm">Jonbiri, Dholbiri &amp; woven stoles</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- D. Featured Collection -->
+      <section id="signature-collection" class="bg-light-surface-container-low border-y border-light-outline-subtle py-section-md lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-4 lg:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-light-outline-subtle">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Sualkuchi Master Looms</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Our Signature Collection</h2>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted max-w-sm" data-design-text-token="body-sm">
+              Each piece is handwoven in limited batches by master artisans of Assam.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 items-stretch">
+            <!-- Product 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+              <div>
+                <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface rounded-sm mb-4">
+                  <img src="/images/Traditional Muga Mekhela Sador.png" alt="Traditional Muga Mekhela Sador" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                  <button type="button" aria-label="Save Traditional Muga Mekhela Sador to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <header class="flex flex-col gap-1 mb-3">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Traditional Muga Mekhela Sador</h3>
+                  <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹28,500</p>
+                </header>
+                <div class="flex items-center gap-2 mb-4" aria-label="Available colors">
+                  <span class="w-3.5 h-3.5 rounded-full bg-muted-gold border border-light-outline-subtle" title="Natural Muga Gold"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-deep-maroon border border-light-outline-subtle" title="Deep Maroon"></span>
+                </div>
+              </div>
+              <footer>
+                <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md">Quick Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+              <div>
+                <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface rounded-sm mb-4">
+                  <img src="/images/Golden Muga Silk Saree.png" alt="Golden Muga Silk Saree" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                  <button type="button" aria-label="Save Golden Muga Silk Saree to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <header class="flex flex-col gap-1 mb-3">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Golden Muga Silk Saree</h3>
+                  <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹32,000</p>
+                </header>
+                <div class="flex items-center gap-2 mb-4" aria-label="Available colors">
+                  <span class="w-3.5 h-3.5 rounded-full bg-muted-gold border border-light-outline-subtle" title="Pure Muga Gold"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-assamese-red border border-light-outline-subtle" title="Assamese Red"></span>
+                </div>
+              </div>
+              <footer>
+                <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md">Quick Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+              <div>
+                <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface rounded-sm mb-4">
+                  <img src="/images/Red & White Pat Silk Mekhela Sador.png" alt="Red and White Pat Silk Mekhela Sador" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                  <button type="button" aria-label="Save Red and White Pat Silk Mekhela Sador to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <header class="flex flex-col gap-1 mb-3">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Red &amp; White Pat Silk Mekhela Sador</h3>
+                  <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹16,800</p>
+                </header>
+                <div class="flex items-center gap-2 mb-4" aria-label="Available colors">
+                  <span class="w-3.5 h-3.5 rounded-full bg-ivory-white border border-light-outline-subtle" title="Ivory White"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-assamese-red border border-light-outline-subtle" title="Traditional Assamese Red"></span>
+                </div>
+              </div>
+              <footer>
+                <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md">Quick Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+              <div>
+                <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface rounded-sm mb-4">
+                  <img src="/images/Assamese Wedding Mekhela Sador.png" alt="Traditional Assamese Wedding Mekhela Sador" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                  <button type="button" aria-label="Save Traditional Assamese Wedding Mekhela Sador to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <header class="flex flex-col gap-1 mb-3">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Assamese Wedding Mekhela Sador</h3>
+                  <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹42,000</p>
+                </header>
+                <div class="flex items-center gap-2 mb-4" aria-label="Available colors">
+                  <span class="w-3.5 h-3.5 rounded-full bg-ivory-white border border-light-outline-subtle" title="Bridal Ivory"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-muted-gold border border-light-outline-subtle" title="Muted Gold Zari"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-deep-maroon border border-light-outline-subtle" title="Deep Maroon"></span>
+                </div>
+              </div>
+              <footer>
+                <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md">Quick Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+              <div>
+                <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface rounded-sm mb-4">
+                  <img src="/images/Eri Silk Ethnic Collection.png" alt="Eri Silk Ethnic Collection" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                  <button type="button" aria-label="Save Eri Silk Ethnic Collection to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <header class="flex flex-col gap-1 mb-3">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Eri Silk Ethnic Collection</h3>
+                  <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹9,400</p>
+                </header>
+                <div class="flex items-center gap-2 mb-4" aria-label="Available colors">
+                  <span class="w-3.5 h-3.5 rounded-full bg-ivory-white border border-light-outline-subtle" title="Undyed Eri Cream"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-deep-maroon border border-light-outline-subtle" title="Deep Maroon Trim"></span>
+                </div>
+              </div>
+              <footer>
+                <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md">Quick Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+              <div>
+                <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface rounded-sm mb-4">
+                  <img src="/images/Sualkuchi Kinkhwap Pat Sador.png" alt="Sualkuchi Kinkhwap Pat Sador" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                  <button type="button" aria-label="Save Sualkuchi Kinkhwap Pat Sador to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <header class="flex flex-col gap-1 mb-3">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Sualkuchi Kinkhwap Pat Sador</h3>
+                  <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹21,200</p>
+                </header>
+                <div class="flex items-center gap-2 mb-4" aria-label="Available colors">
+                  <span class="w-3.5 h-3.5 rounded-full bg-ivory-white border border-light-outline-subtle" title="Ivory Pat"></span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-assamese-red border border-light-outline-subtle" title="Assamese Red"></span>
+                </div>
+              </div>
+              <footer>
+                <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md">Quick Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Cultural Story Section -->
+      <section id="cultural-story" class="max-w-7xl mx-auto px-4 lg:px-page-margin py-section-md lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-7">
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-sm bg-light-surface-container-low">
+              <img src="/images/Assamese master waver at a traditional handloom.png" alt="Assamese master weaver working on a traditional wooden taat xaal handloom" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Our Heritage</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Rooted in Assam. Made for Generations.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-prose" data-design-text-token="body-lg">
+              Every thread tells a story. ABHIPRAY brings you closer to the rich textile heritage of Assam, celebrating traditional craftsmanship through timeless clothing.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-muted text-pretty max-w-prose" data-design-text-token="body-md">
+              Working alongside master weavers from Sualkuchi and Upper Assam, each Mekhela Sador and silk drape honours centuries-old *taat xaal* techniques and sacred Assamese motifs.
+            </p>
+            <div class="pt-2">
+              <a href="#why-abhipray" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-6 py-3 rounded-sm border border-light-on-surface bg-transparent text-light-on-surface font-label text-label-lg uppercase tracking-wider hover:bg-light-on-surface hover:text-light-inverse-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Discover Our Craft</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. New Arrivals -->
+      <section class="max-w-7xl mx-auto px-4 lg:px-page-margin pb-section-md lg:pb-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-light-outline-subtle">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Fresh From the Loom</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">New Arrivals</h2>
+          </div>
+          <a href="#signature-collection" class="inline-flex items-center gap-1.5 font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-md">
+            <span>Shop New In</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 items-stretch">
+          <!-- New Arrival 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+                <img src="/images/Ethnic Kurtis.png" alt="Bihu Motif Handloom Kurti" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                <button type="button" aria-label="Save Bihu Motif Handloom Kurti to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Bihu Motif Handloom Kurti</h3>
+              <p class="font-body text-body-md text-light-on-surface tabular-nums mt-1" data-design-text-token="body-md">₹4,200</p>
+            </div>
+            <footer class="pt-3">
+              <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- New Arrival 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+                <img src="/images/Traditional Blouses.png" alt="Maroon Zari Pat Silk Blouse" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                <button type="button" aria-label="Save Maroon Zari Pat Silk Blouse to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Maroon Zari Pat Silk Blouse</h3>
+              <p class="font-body text-body-md text-light-on-surface tabular-nums mt-1" data-design-text-token="body-md">₹3,850</p>
+            </div>
+            <footer class="pt-3">
+              <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- New Arrival 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+                <img src="/images/Traditional Muga Mekhela Sador.png" alt="Pure Muga Silk Festive Stole" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                <button type="button" aria-label="Save Pure Muga Silk Festive Stole to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pure Muga Silk Festive Stole</h3>
+              <p class="font-body text-body-md text-light-on-surface tabular-nums mt-1" data-design-text-token="body-md">₹7,500</p>
+            </div>
+            <footer class="pt-3">
+              <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- New Arrival 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low rounded-sm mb-3">
+                <img src="/images/Traditional Accessories.png" alt="Handcrafted Jonbiri Crescent Set" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom ease-image-zoom">
+                <button type="button" aria-label="Save Handcrafted Jonbiri Crescent Set to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Handcrafted Jonbiri Crescent Set</h3>
+              <p class="font-body text-body-md text-light-on-surface tabular-nums mt-1" data-design-text-token="body-md">₹5,600</p>
+            </div>
+            <footer class="pt-3">
+              <button type="button" class="quick-add-btn w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- G. Promotional Banner -->
+      <section class="relative w-full min-h-[380px] lg:min-h-[440px] flex items-center bg-light-inverse-surface overflow-hidden">
+        <img src="/images/Traditional Muga Mekhela Sador.png" alt="Assamese women walking in handwoven Pat and Muga silk Mekhela Sadors" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-charcoal-black/65"></div>
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 lg:px-page-margin py-16 text-center flex flex-col items-center gap-5">
+          <span class="font-label text-label-md uppercase tracking-widest text-light-inverse-on-surface" data-design-text-token="label-md">Festive &amp; Bridal Trousseau</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-inverse-on-surface text-balance max-w-2xl" data-design-text-token="headline-lg">
+            Celebrate Your Heritage in Style.
+          </h2>
+          <a href="#signature-collection" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-7 py-3.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Explore the Collection</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- H. Why Choose ABHIPRAY? -->
+      <section id="why-abhipray" class="max-w-7xl mx-auto px-4 lg:px-page-margin py-section-md lg:py-section-lg border-b border-light-outline-subtle">
+        <div class="text-center max-w-xl mx-auto mb-12 flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">The ABHIPRAY Promise</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Why Choose ABHIPRAY?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-light-outline-subtle border border-light-outline-subtle">
+          <div class="bg-light-surface p-8 flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">verified</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Authentic Assamese Designs</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Rooted in traditional *kinkhwap*, *mirijim*, and *gamusa* motifs native to Assam.</p>
+          </div>
+          <div class="bg-light-surface p-8 flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">texture</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Premium Fabric Selection</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Certified pure Muga, mulberry Pat, and handspun Ahimsa Eri silks.</p>
+          </div>
+          <div class="bg-light-surface p-8 flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">palette</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Traditional Craftsmanship</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Handwoven by skilled master weavers across Sualkuchi and Upper Assam.</p>
+          </div>
+          <div class="bg-light-surface p-8 flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">workspace_premium</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Quality Assurance</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Every drape undergoes a multi-point weave, finish, and Silk Mark inspection.</p>
+          </div>
+          <div class="bg-light-surface p-8 flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">lock</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Secure Payments</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Encrypted UPI, cards, and netbanking checkout for worry-free ordering.</p>
+          </div>
+          <div class="bg-light-surface p-8 flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">local_shipping</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Reliable Delivery</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Insured, thoughtfully packaged dispatch across India and worldwide.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- I. Customer Testimonials -->
+      <section class="max-w-7xl mx-auto px-4 lg:px-page-margin py-section-md lg:py-section-lg">
+        <div class="text-center max-w-xl mx-auto mb-12 flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Cherished By Our Patrons</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Customer Testimonials</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Review 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-0.5 text-muted-gold" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                &#34;The golden sheen of my Muga Mekhela Sador feels heirloom-grade. Wearing it for my sister&#39;s wedding in Jorhat brought everyone to tears.&#34;
+              </p>
+            </div>
+            <header class="pt-3 border-t border-light-outline-subtle">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ananya Baruah</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Guwahati, Assam</p>
+            </header>
+          </article>
+
+          <!-- Review 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-0.5 text-muted-gold" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                &#34;Finally a luxury storefront dedicated exclusively to Assamese handloom. The Red and White Pat Silk Mekhela Sador arrived impeccably finished.&#34;
+              </p>
+            </div>
+            <header class="pt-3 border-t border-light-outline-subtle">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Prarthana Kalita</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Bengaluru, Karnataka</p>
+            </header>
+          </article>
+
+          <!-- Review 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-0.5 text-muted-gold" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                &#34;I gifted the Eri Silk tunic set to my mother and she adored the natural texture. ABHIPRAY feels like a true custodian of our craft.&#34;
+              </p>
+            </div>
+            <header class="pt-3 border-t border-light-outline-subtle">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Meenakshi Phukan</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">New Delhi</p>
+            </header>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- J. Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 lg:px-page-margin py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+              <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.25"></path>
+              <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" stroke="#B89B5E" stroke-width="1.25"></path>
+              <circle cx="12" cy="12" r="1.5" fill="#A83232"></circle>
+            </svg>
+            <span class="font-headline text-headline-sm tracking-widest text-light-on-surface uppercase" data-design-text-token="headline-sm">ABHIPRAY</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-muted max-w-xs" data-design-text-token="body-sm">
+            The Elegance of Assam, Woven with Love. Authentic Assamese handloom Mekhela Sador, Muga, Pat, and Eri silk.
+          </p>
+          <div class="flex items-center gap-4 pt-1">
+            <a href="#instagram" aria-label="ABHIPRAY on Instagram" class="text-light-on-surface-muted hover:text-light-primary transition-colors duration-state-change">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#facebook" aria-label="ABHIPRAY on Facebook" class="text-light-on-surface-muted hover:text-light-primary transition-colors duration-state-change">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#pinterest" aria-label="ABHIPRAY on Pinterest" class="text-light-on-surface-muted hover:text-light-primary transition-colors duration-state-change">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 20l4-9"></path><path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Shop Categories -->
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">Shop Categories</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-muted">
+            <li><a href="#categories" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Mekhela Sador</a></li>
+            <li><a href="#categories" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Assamese Silk Sarees</a></li>
+            <li><a href="#categories" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Muga Silk Collection</a></li>
+            <li><a href="#categories" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Pat Silk Collection</a></li>
+            <li><a href="#categories" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Eri Silk &amp; Kurtis</a></li>
+          </ul>
+        </div>
+
+        <!-- Brand & Policies -->
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-muted">
+            <li><a href="#cultural-story" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">About the Brand</a></li>
+            <li><a href="#contact" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Contact Us</a></li>
+            <li><a href="#shipping" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Shipping Policy</a></li>
+            <li><a href="#returns" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Return Policy</a></li>
+            <li><a href="#privacy" class="hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">Newsletter</h3>
+          <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">
+            Receive stories from Sualkuchi weavers and early access to new handloom weaves.
+          </p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1">
+              <span class="sr-only">Email address</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" required placeholder="you@example.com" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-subtle text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider hover:bg-light-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Subscribe</span>
+            </button>
+          </form>
+          <p id="newsletter-msg" hidden class="font-body text-body-sm text-success" data-design-text-token="body-sm">Thank you for subscribing to ABHIPRAY.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-light-outline-subtle py-5 px-4 lg:px-page-margin max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-light-on-surface-muted font-body text-body-sm">
+        <span data-design-text-token="body-sm">© 2026 ABHIPRAY. Handwoven in Assam.</span>
+        <span data-design-text-token="body-sm">Guwahati · Sualkuchi · New Delhi</span>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface border-t border-light-outline-subtle grid grid-cols-5 h-16">
+      <a href="#top" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#categories" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Shop</span>
+      </a>
+      <a href="#signature-collection" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Wishlist</span>
+      </a>
+      <a href="#signature-collection" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Bag</span>
+      </a>
+      <a href="#cultural-story" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Account</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      let bagCount = 2;
+      const bagBadge = document.getElementById('bag-count');
+      document.querySelectorAll('.quick-add-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          if (bagBadge) bagBadge.textContent = String(bagCount);
+          const label = btn.querySelector('[data-design-text-token]');
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = 'Added to Bag';
+            setTimeout(function () { label.textContent = orig; }, 1400);
+          }
+        });
+      });
+
+      let wishlistCount = 1;
+      const wishlistBadge = document.getElementById('wishlist-count');
+      document.querySelectorAll('.wishlist-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const active = btn.dataset.saved === 'true';
+          if (active) {
+            btn.dataset.saved = 'false';
+            wishlistCount = Math.max(0, wishlistCount - 1);
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+            btn.classList.remove('text-light-secondary');
+          } else {
+            btn.dataset.saved = 'true';
+            wishlistCount += 1;
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            btn.classList.add('text-light-secondary');
+          }
+          if (wishlistBadge) wishlistBadge.textContent = String(wishlistCount);
+        });
+      });
+
+      const newsletterForm = document.getElementById('newsletter-form');
+      const newsletterMsg = document.getElementById('newsletter-msg');
+      if (newsletterForm && newsletterMsg) {
+        newsletterForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          newsletterMsg.removeAttribute('hidden');
+          newsletterForm.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

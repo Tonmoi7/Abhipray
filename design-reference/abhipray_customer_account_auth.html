@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account &amp; Auth — ABHIPRAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-white': '#FAF9F6',
+        'deep-maroon': '#702C35',
+        'assamese-red': '#A83232',
+        'muted-gold': '#B89B5E',
+        'charcoal-black': '#242424',
+        'success': '#2E6F40',
+        'warning': '#9A6700',
+        'error': '#BA1A1A',
+        'light-primary': '#702C35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#591A24',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#3D0510',
+        'light-secondary': '#A83232',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#B89B5E',
+        'light-on-tertiary': '#261A00',
+        'light-surface': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F0EF',
+        'light-surface-container': '#ECE8E5',
+        'light-on-surface': '#242424',
+        'light-on-surface-muted': '#5F5E5E',
+        'light-outline': '#D9C1C2',
+        'light-outline-subtle': '#E4E2E1',
+        'light-inverse-surface': '#242424',
+        'light-inverse-on-surface': '#FAF9F6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '88px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-16 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 lg:px-page-margin h-20 flex items-center justify-between gap-4">
+        <a href="../abhipray-home/Home.html" class="flex items-center gap-2.5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.25"></path>
+            <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" stroke="#B89B5E" stroke-width="1.25"></path>
+            <circle cx="12" cy="12" r="1.5" fill="#A83232"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm tracking-widest text-light-on-surface uppercase">ABHIPRAY</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="../abhipray-home/Home.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary">Home</a>
+          <a href="../abhipray-shop/Shop.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary">Shop</a>
+          <a href="../abhipray-cart/CartWishlist.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary">Bag</a>
+          <a href="../abhipray-support/Support.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary">Support</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="toggle-auth-view" type="button" class="px-4 py-2 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-sm uppercase tracking-wider">Auth Flows (Login / OTP)</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-page-margin py-8 lg:py-12">
+
+      <!-- AUTHENTICATION FLOW VIEW (Toggleable) -->
+      <section id="auth-view" hidden class="max-w-md mx-auto bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-8 flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-light-outline-subtle pb-4">
+          <h1 class="font-headline text-headline-md text-light-on-surface">ABHIPRAY Account</h1>
+          <button id="close-auth-view" type="button" class="font-label text-label-sm uppercase text-light-primary hover:underline">Back to Dashboard</button>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-auth="login" class="auth-tab flex-1 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Login</button>
+          <button type="button" data-auth="register" class="auth-tab flex-1 py-2 rounded-sm border border-light-outline-subtle font-label text-label-sm uppercase">Register</button>
+          <button type="button" data-auth="otp" class="auth-tab flex-1 py-2 rounded-sm border border-light-outline-subtle font-label text-label-sm uppercase">OTP</button>
+          <button type="button" data-auth="forgot" class="auth-tab flex-1 py-2 rounded-sm border border-light-outline-subtle font-label text-label-sm uppercase">Reset</button>
+        </div>
+
+        <form id="auth-login" class="auth-pane flex flex-col gap-4">
+          <input type="text" placeholder="Email or Mobile Number" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <input type="password" placeholder="Password" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <button type="button" class="py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider">Sign In</button>
+          <button type="button" class="py-2.5 rounded-sm border border-light-outline-subtle font-label text-label-sm uppercase tracking-wider">Continue with Google</button>
+        </form>
+
+        <form id="auth-register" hidden class="auth-pane flex flex-col gap-4">
+          <input type="text" placeholder="Full Name" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <input type="email" placeholder="Email Address" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <input type="tel" placeholder="Mobile Number (+91)" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <input type="password" placeholder="Create Password" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <button type="button" class="py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider">Create Account</button>
+        </form>
+
+        <form id="auth-otp" hidden class="auth-pane flex flex-col gap-4">
+          <p class="font-body text-body-sm text-light-on-surface-muted">Enter the 6-digit OTP sent to +91 98640 12345.</p>
+          <input type="text" maxlength="6" placeholder="• • • • • •" class="text-center tracking-widest px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-lg tabular-nums">
+          <button type="button" class="py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider">Verify &amp; Proceed</button>
+        </form>
+
+        <form id="auth-forgot" hidden class="auth-pane flex flex-col gap-4">
+          <p class="font-body text-body-sm text-light-on-surface-muted">Reset your password via registered email or mobile.</p>
+          <input type="email" placeholder="Registered Email" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <input type="password" placeholder="New Password" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+          <button type="button" class="py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider">Reset Password</button>
+        </form>
+      </section>
+
+      <!-- CUSTOMER DASHBOARD -->
+      <div id="dashboard-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Sidebar -->
+        <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-4 flex flex-col gap-1">
+          <div class="px-3 py-3 border-b border-light-outline-subtle mb-2">
+            <strong class="font-headline text-headline-sm text-light-on-surface block">Ananya Baruah</strong>
+            <span class="font-body text-body-sm text-light-on-surface-muted">ananya.baruah@example.com</span>
+          </div>
+          <button type="button" data-dash="overview" class="dash-nav text-left px-3 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">Overview</button>
+          <button type="button" data-dash="profile" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">My Profile</button>
+          <button type="button" data-dash="orders" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">My Orders</button>
+          <button type="button" data-dash="tracking" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Order Tracking</button>
+          <button type="button" data-dash="addresses" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">My Addresses</button>
+          <button type="button" data-dash="reviews" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">My Reviews</button>
+          <button type="button" data-dash="returns" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Returns &amp; Refunds</button>
+          <button type="button" data-dash="notifications" class="dash-nav text-left px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Notifications (3)</button>
+          <a href="../abhipray-cart/CartWishlist.html#wishlist" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">My Wishlist</a>
+          <a href="../abhipray-support/Support.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Customer Support</a>
+        </aside>
+
+        <!-- Content Panels -->
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <!-- Overview -->
+          <section id="dash-overview" class="dash-panel flex flex-col gap-6">
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Welcome back, Ananya</h1>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="p-5 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-muted block">Total Orders</span>
+                <strong class="font-headline text-headline-md text-light-on-surface tabular-nums">6</strong>
+              </div>
+              <div class="p-5 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-muted block">Active Shipment</span>
+                <strong class="font-headline text-headline-md text-light-primary tabular-nums">1</strong>
+              </div>
+              <div class="p-5 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-muted block">Wishlist</span>
+                <strong class="font-headline text-headline-md text-light-on-surface tabular-nums">2</strong>
+              </div>
+              <div class="p-5 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-muted block">Active Coupons</span>
+                <strong class="font-headline text-headline-md text-light-on-surface tabular-nums">2</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- My Profile -->
+          <section id="dash-profile" hidden class="dash-panel bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-5">
+            <h2 class="font-headline text-headline-md text-light-on-surface">My Profile</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" value="Ananya Baruah" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+              <input type="email" value="ananya.baruah@example.com" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+              <input type="tel" value="+91 98640 12345" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md tabular-nums">
+              <input type="date" value="1995-04-14" class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md tabular-nums">
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="px-6 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider">Save Changes</button>
+            </div>
+          </section>
+
+          <!-- My Orders -->
+          <section id="dash-orders" hidden class="dash-panel flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">My Orders</h2>
+            <div class="bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-subtle pb-4">
+                <div>
+                  <strong class="font-title text-title-md tabular-nums">Order #ABH-2026-8412</strong>
+                  <span class="font-body text-body-sm text-light-on-surface-muted block tabular-nums">Placed on 18 Dec 2026 · Paid via UPI</span>
+                </div>
+                <span class="px-3 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm uppercase">In Transit</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-body text-body-md">Traditional Muga Mekhela Sador × 1</span>
+                <span class="font-body text-body-md font-medium tabular-nums">₹28,500</span>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" data-dash="tracking" class="dash-jump px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Track Shipment</button>
+                <button type="button" class="px-4 py-2 rounded-sm border border-light-outline-subtle font-label text-label-sm uppercase">Download Invoice</button>
+                <button type="button" class="px-4 py-2 rounded-sm border border-light-outline-subtle font-label text-label-sm uppercase">Buy Again</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Order Tracking 7-Step Timeline -->
+          <section id="dash-tracking" hidden class="dash-panel bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-subtle pb-4">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Order Tracking · #ABH-2026-8412</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Courier: BlueDart Air · Tracking: BD781004921IN · Est. Delivery: 21 Dec 2026</p>
+              </div>
+            </div>
+            <ol class="grid grid-cols-1 sm:grid-cols-7 gap-3">
+              <li class="p-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">1. Order Placed</li>
+              <li class="p-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">2. Payment Confirmed</li>
+              <li class="p-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">3. Processing</li>
+              <li class="p-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">4. Packed</li>
+              <li class="p-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">5. Shipped</li>
+              <li class="p-3 rounded-sm border border-light-outline-subtle text-light-on-surface-muted font-label text-label-sm">6. Out for Delivery</li>
+              <li class="p-3 rounded-sm border border-light-outline-subtle text-light-on-surface-muted font-label text-label-sm">7. Delivered</li>
+            </ol>
+          </section>
+
+          <!-- My Addresses -->
+          <section id="dash-addresses" hidden class="dash-panel flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Saved Addresses</h2>
+              <button type="button" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Add New Address</button>
+            </div>
+            <div class="p-5 bg-light-surface-container-lowest border border-light-primary rounded-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <strong class="font-title text-title-md">Ananya Baruah (Default · Home)</strong>
+                <span class="font-label text-label-sm text-light-primary uppercase">Edit</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-muted">House No. 14, Uzan Bazar, Near Brahmaputra Riverfront, Guwahati, Assam — 781001</p>
+              <span class="font-body text-body-sm tabular-nums">+91 98640 12345</span>
+            </div>
+          </section>
+
+          <!-- My Reviews -->
+          <section id="dash-reviews" hidden class="dash-panel bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">My Reviews</h2>
+            <p class="font-body text-body-sm text-light-on-surface-muted">Share your experience with our Sualkuchi weaves.</p>
+            <textarea rows="3" placeholder="Write your review..." class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md"></textarea>
+            <div class="flex justify-end">
+              <button type="button" class="px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Submit Review</button>
+            </div>
+          </section>
+
+          <!-- Returns & Refunds -->
+          <section id="dash-returns" hidden class="dash-panel bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Returns &amp; Refunds</h2>
+            <select class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+              <option>Select Order #ABH-2026-8412 — Traditional Muga Mekhela Sador</option>
+            </select>
+            <select class="px-3.5 py-2.5 rounded-sm border border-light-outline-subtle font-body text-body-md">
+              <option>Reason: Size / Exchange Request</option>
+              <option>Reason: Damaged in Transit</option>
+            </select>
+            <button type="button" class="self-start px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Request Return Pickup</button>
+          </section>
+
+          <!-- Notifications -->
+          <section id="dash-notifications" hidden class="dash-panel flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Notifications</h2>
+            <div class="p-4 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm flex justify-between items-center">
+              <span class="font-body text-body-md">Order #ABH-2026-8412 has been shipped from Guwahati Hub.</span>
+              <span class="font-label text-label-sm text-light-primary uppercase">New</span>
+            </div>
+            <div class="p-4 bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm flex justify-between items-center">
+              <span class="font-body text-body-md">Festive Coupon ASSAM15 unlocked for your account.</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted uppercase">Read</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const authView = document.getElementById('auth-view');
+      const dashView = document.getElementById('dashboard-view');
+      document.getElementById('toggle-auth-view')?.addEventListener('click', () => {
+        dashView?.setAttribute('hidden', '');
+        authView?.removeAttribute('hidden');
+      });
+      document.getElementById('close-auth-view')?.addEventListener('click', () => {
+        authView?.setAttribute('hidden', '');
+        dashView?.removeAttribute('hidden');
+      });
+
+      document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.auth-tab').forEach(t => {
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('border', 'border-light-outline-subtle');
+          });
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          tab.classList.remove('border', 'border-light-outline-subtle');
+          document.querySelectorAll('.auth-pane').forEach(p => p.setAttribute('hidden', ''));
+          document.getElementById('auth-' + tab.dataset.auth)?.removeAttribute('hidden');
+        });
+      });
+
+      function showDash(id) {
+        document.querySelectorAll('.dash-panel').forEach(p => p.setAttribute('hidden', ''));
+        document.getElementById('dash-' + id)?.removeAttribute('hidden');
+        document.querySelectorAll('.dash-nav').forEach(b => {
+          const active = b.dataset.dash === id;
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface', !active);
+        });
+      }
+      document.querySelectorAll('.dash-nav, .dash-jump').forEach(btn => {
+        btn.addEventListener('click', () => showDash(btn.dataset.dash));
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #242424;
+  background: #faf9f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ivory: #faf9f6;
+  --maroon: #702c35;
+  --maroon-hover: #591a24;
+  --red: #a83232;
+  --gold: #b89b5e;
+  --ink: #242424;
+  --muted: #5f5e5e;
+  --line: #e4e2e1;
+  --line-dark: #d9c1c2;
+  --surface-low: #f3f0ef;
+  --surface-white: #fff;
+  --success: #2e6f40;
+  --error: #ba1a1a;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--ivory); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin-top: 0; }
+.serif { font-family: 'Crimson Pro', Georgia, serif; }
+.page-wrap { width: min(100% - 32px, 1280px); margin: 0 auto; padding: 38px 0 72px; }
+.page-title { margin: 0; font: 500 clamp(28px, 4vw, 38px)/1.15 'Crimson Pro', Georgia, serif; }
+.eyebrow { color: var(--maroon); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.text-link-dark { color: var(--maroon); text-underline-offset: 3px; }
+.button-primary, .button-secondary, .button-outline {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border: 1px solid var(--maroon); border-radius: 2px;
+  text-decoration: none; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; font-weight: 500;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.button-primary { background: var(--maroon); color: #fff; }
+.button-primary:hover { background: var(--maroon-hover); border-color: var(--maroon-hover); }
+.button-secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.button-secondary:hover { color: var(--ivory); background: var(--ink); }
+.button-outline { background: transparent; color: var(--maroon); }
+.button-outline:hover { color: #fff; background: var(--maroon); }
+.button-primary:disabled, button:disabled { cursor: not-allowed; opacity: .58; }
+.icon-button { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; border: 0; border-radius: 50%; color: var(--ink); background: transparent; }
+.icon-button:hover { background: var(--surface-low); color: var(--maroon); }
+.form-control { width: 100%; min-height: 42px; padding: 10px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 2px; }
+.form-control:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.form-label { display: grid; gap: 7px; color: var(--ink); font-size: 13px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.full-span { grid-column: 1 / -1; }
+.notice { padding: 12px 14px; border: 1px solid #bfd2c3; background: #f1f8f2; color: var(--success); font-size: 13px; }
+.error-text { color: var(--error); font-size: 13px; }
+.loading-state { padding: 48px 20px; text-align: center; color: var(--muted); }
+.empty-state { padding: 48px 20px; text-align: center; border: 1px solid var(--line); background: #fff; }
+.section-space { padding: 64px 0 80px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding-bottom: 16px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.section-heading h2 { margin: 5px 0 0; font: 500 clamp(28px, 4vw, 38px)/1.15 'Crimson Pro', Georgia, serif; }
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+.product-card { min-width: 0; }
+.product-card-image { position: relative; overflow: hidden; aspect-ratio: 3 / 4; margin-bottom: 12px; background: var(--surface-low); }
+.product-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.product-card:hover .product-card-image img { transform: scale(1.03); }
+.product-card h3 { margin: 0 0 4px; font: 500 21px/1.2 'Crimson Pro', Georgia, serif; }
+.product-card h3 a { text-decoration: none; }
+.product-card h3 a:hover { color: var(--maroon); }
+.product-card .product-caption { margin: 0 0 7px; color: var(--muted); font-size: 12px; }
+.product-price { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.product-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.product-card-actions .button-outline { flex: 1; min-height: 38px; padding: 8px 10px; font-size: 10px; }
+.badge { position: absolute; top: 10px; left: 10px; padding: 6px 8px; background: var(--maroon); color: white; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.home-mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .page-wrap { width: min(100% - 28px, 1280px); padding-top: 26px; }
+  .section-space { padding: 48px 0 58px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .featured-section .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-card h3 { font-size: 18px; }
+  .product-card-actions .button-outline { letter-spacing: .03em; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-span { grid-column: auto; }
+  .home-mobile-nav {
+    position: fixed; z-index: 45; right: 0; bottom: 0; left: 0; height: 64px;
+    display: grid; grid-template-columns: repeat(5, 1fr); background: var(--ivory); border-top: 1px solid var(--line);
+  }
+  .home-mobile-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 9px; }
+  .has-mobile-nav { padding-bottom: 80px; }
+}

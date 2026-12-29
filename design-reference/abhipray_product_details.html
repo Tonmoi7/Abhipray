@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traditional Muga Mekhela Sador — ABHIPRAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-white': '#FAF9F6',
+        'deep-maroon': '#702C35',
+        'assamese-red': '#A83232',
+        'muted-gold': '#B89B5E',
+        'charcoal-black': '#242424',
+        'success': '#2E6F40',
+        'warning': '#9A6700',
+        'error': '#BA1A1A',
+        'light-primary': '#702C35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#591A24',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#3D0510',
+        'light-secondary': '#A83232',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#B89B5E',
+        'light-on-tertiary': '#261A00',
+        'light-surface': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F0EF',
+        'light-surface-container': '#ECE8E5',
+        'light-on-surface': '#242424',
+        'light-on-surface-muted': '#5F5E5E',
+        'light-outline': '#D9C1C2',
+        'light-outline-subtle': '#E4E2E1',
+        'light-inverse-surface': '#242424',
+        'light-inverse-on-surface': '#FAF9F6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '88px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-20 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 lg:px-page-margin h-20 flex items-center justify-between gap-4">
+        <a href="../abhipray-home/Home.html" class="flex items-center gap-2.5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.25"></path>
+            <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" stroke="#B89B5E" stroke-width="1.25"></path>
+            <circle cx="12" cy="12" r="1.5" fill="#A83232"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm tracking-widest text-light-on-surface uppercase" data-design-text-token="headline-sm">ABHIPRAY</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="../abhipray-home/Home.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary pb-1">Home</a>
+          <a href="../abhipray-shop/Shop.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary pb-1">Shop</a>
+          <a href="../abhipray-shop/Shop.html?cat=mekhela" class="font-label text-label-md uppercase tracking-wider text-light-primary border-b border-light-primary pb-1">Mekhela Sador</a>
+          <a href="../abhipray-shop/Shop.html?cat=sarees" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary pb-1">Sarees</a>
+          <a href="../abhipray-shop/Shop.html?cat=kurtis" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary pb-1">Kurtis</a>
+          <a href="../abhipray-support/Support.html" class="font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-light-primary pb-1">About Us</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="../abhipray-shop/Shop.html#search-bar" aria-label="Search" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+          <a href="../abhipray-account/Account.html" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          </a>
+          <a href="../abhipray-cart/CartWishlist.html" aria-label="Shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-page-margin py-8 lg:py-12">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-light-on-surface-muted mb-8">
+        <a href="../abhipray-home/Home.html" class="hover:text-light-primary">Home</a>
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+        <a href="../abhipray-shop/Shop.html" class="hover:text-light-primary">Mekhela Sador</a>
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+        <span class="text-light-on-surface">Traditional Muga Mekhela Sador</span>
+      </nav>
+
+      <!-- Product Main Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <!-- Gallery -->
+        <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4">
+          <div class="flex sm:flex-col gap-3 overflow-x-auto sm:w-20 shrink-0">
+            <button type="button" class="thumb-btn border-2 border-light-primary rounded-sm overflow-hidden aspect-[3/4] w-16 sm:w-full shrink-0" data-src="/images/Traditional Muga Mekhela Sador.png">
+              <img src="/images/Traditional Muga Mekhela Sador.png" alt="Front drape" class="w-full h-full object-cover">
+            </button>
+            <button type="button" class="thumb-btn border border-light-outline-subtle rounded-sm overflow-hidden aspect-[3/4] w-16 sm:w-full shrink-0" data-src="/images/Muga Silk Collection.png">
+              <img src="/images/Muga Silk Collection.png" alt="Muga weave detail" class="w-full h-full object-cover">
+            </button>
+            <button type="button" class="thumb-btn border border-light-outline-subtle rounded-sm overflow-hidden aspect-[3/4] w-16 sm:w-full shrink-0" data-src="/images/Assamese master waver at a traditional handloom.png">
+              <img src="/images/Assamese master waver at a traditional handloom.png" alt="Handloom provenance" class="w-full h-full object-cover">
+            </button>
+          </div>
+
+          <div class="relative flex-1 aspect-[3/4] bg-light-surface-container-low rounded-sm overflow-hidden group">
+            <img id="main-product-img" src="/images/Traditional Muga Mekhela Sador.png" alt="Traditional Muga Mekhela Sador" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <button id="zoom-open" type="button" aria-label="Zoom product image" class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface/90 border border-light-outline-subtle font-label text-label-sm uppercase tracking-wider text-light-on-surface hover:bg-light-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+              <span>Zoom</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-2 border-b border-light-outline-subtle pb-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">SKU: ABH-MUG-1042</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-success uppercase tracking-wider">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                In Stock · Ready to Ship
+              </span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Traditional Muga Mekhela Sador</h1>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-0.5 text-muted-gold" aria-label="4.9 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+              <a href="#reviews" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-primary tabular-nums">4.9 (28 Verified Reviews)</a>
+            </div>
+            <div class="flex items-baseline gap-3 pt-2">
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹28,500</span>
+              <span class="font-body text-body-md text-light-on-surface-muted line-through tabular-nums">₹32,000</span>
+              <span class="px-2 py-0.5 bg-light-primary-container text-light-on-primary-container font-label text-label-sm uppercase">11% Off</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted">Inclusive of all taxes · Silk Mark Certified</p>
+          </div>
+
+          <!-- Color Selection -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface">Color: <strong id="selected-color-name" class="font-medium">Natural Muga Gold &amp; Deep Maroon</strong></span>
+            <div class="flex items-center gap-3">
+              <button type="button" data-color-name="Natural Muga Gold &amp; Deep Maroon" class="color-swatch w-8 h-8 rounded-full bg-muted-gold ring-2 ring-offset-2 ring-light-primary" aria-label="Natural Muga Gold"></button>
+              <button type="button" data-color-name="Deep Maroon &amp; Antique Gold" class="color-swatch w-8 h-8 rounded-full bg-deep-maroon border border-light-outline-subtle" aria-label="Deep Maroon"></button>
+              <button type="button" data-color-name="Assamese Red &amp; Muga" class="color-swatch w-8 h-8 rounded-full bg-assamese-red border border-light-outline-subtle" aria-label="Assamese Red"></button>
+            </div>
+          </div>
+
+          <!-- Size / Blouse Piece -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface">Draping &amp; Blouse Option</span>
+              <a href="../abhipray-support/Support.html#size-guide" class="font-label text-label-sm text-light-primary hover:underline uppercase tracking-wider">Size Guide</a>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" class="size-btn py-2.5 rounded-sm border-2 border-light-primary bg-light-primary-container text-light-on-primary-container font-label text-label-md">Unstitched</button>
+              <button type="button" class="size-btn py-2.5 rounded-sm border border-light-outline-subtle text-light-on-surface hover:border-light-primary font-label text-label-md">Stitched (S/M)</button>
+              <button type="button" class="size-btn py-2.5 rounded-sm border border-light-outline-subtle text-light-on-surface hover:border-light-primary font-label text-label-md">Stitched (L/XL)</button>
+            </div>
+          </div>
+
+          <!-- Quantity & Actions -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-4">
+              <div class="inline-flex items-center border border-light-outline-subtle rounded-sm">
+                <button id="qty-minus" type="button" aria-label="Decrease quantity" class="w-10 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">−</button>
+                <span id="qty-val" class="w-10 text-center font-body text-body-md tabular-nums">1</span>
+                <button id="qty-plus" type="button" aria-label="Increase quantity" class="w-10 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">+</button>
+              </div>
+              <button id="add-to-cart" type="button" class="flex-1 py-3 px-6 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+                Add to Cart
+              </button>
+            </div>
+            <a href="../abhipray-checkout/Checkout.html" class="w-full py-3 px-6 rounded-sm border border-light-on-surface text-center text-light-on-surface hover:bg-light-on-surface hover:text-light-inverse-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+              Buy Now
+            </a>
+          </div>
+
+          <!-- Delivery PIN Code Checker -->
+          <div class="p-4 bg-light-surface-container-low border border-light-outline-subtle rounded-sm flex flex-col gap-2.5">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface">Check Delivery Availability</span>
+            <form id="pin-form" class="flex gap-2">
+              <input id="pin-input" type="text" maxlength="6" placeholder="Enter 6-digit PIN (e.g. 781001)" class="flex-1 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-subtle font-body text-body-sm tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="submit" class="px-4 py-2 rounded-sm bg-light-on-surface text-light-inverse-on-surface font-label text-label-sm uppercase tracking-wider">Check</button>
+            </form>
+            <p id="pin-result" class="font-body text-body-sm text-success">Estimated delivery to Guwahati (781001): 2–3 business days · Free Insured Shipping.</p>
+          </div>
+
+          <!-- Fabric & Craftsmanship Details -->
+          <div class="border-t border-light-outline-subtle pt-5 flex flex-col gap-4">
+            <div>
+              <h2 class="font-label text-label-md uppercase tracking-wider text-light-on-surface mb-1">Description</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Handwoven in Sualkuchi from 100% pure golden Muga silk, this heirloom Mekhela Sador features traditional Assamese *kinkhwap* and *japi* motifs along a deep maroon border. Includes matching 0.9m unstitched blouse fabric.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-2 border-t border-light-outline-subtle font-body text-body-sm">
+              <div>
+                <span class="text-light-on-surface-muted block">Fabric</span>
+                <span class="text-light-on-surface font-medium">100% Pure Muga Silk</span>
+              </div>
+              <div>
+                <span class="text-light-on-surface-muted block">Weave Origin</span>
+                <span class="text-light-on-surface font-medium">Sualkuchi, Assam</span>
+              </div>
+              <div>
+                <span class="text-light-on-surface-muted block">Mekhela / Sador Length</span>
+                <span class="text-light-on-surface font-medium">2.4m / 2.8m</span>
+              </div>
+              <div>
+                <span class="text-light-on-surface-muted block">Care</span>
+                <span class="text-light-on-surface font-medium">Dry Clean Only</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <section id="reviews" class="mt-16 pt-12 border-t border-light-outline-subtle">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-label text-label-md uppercase tracking-widest text-light-primary">Verified Patrons</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Customer Reviews</h2>
+          </div>
+          <a href="../abhipray-account/Account.html#reviews" class="px-5 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase tracking-wider">Write a Review</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <strong class="font-title text-title-md text-light-on-surface">Ananya Baruah · Guwahati</strong>
+              <span class="font-body text-body-sm text-light-on-surface-muted tabular-nums">12 Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-0.5 text-muted-gold">
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-muted">The natural golden sheen of the Muga silk is extraordinary. Arrived in a breathable cotton garment bag with Silk Mark certification.</p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-subtle rounded-sm p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <strong class="font-title text-title-md text-light-on-surface">Kasturi Saikia · Jorhat</strong>
+              <span class="font-body text-body-sm text-light-on-surface-muted tabular-nums">04 Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-0.5 text-muted-gold">
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-muted">Crisp *kinkhwap* motifs and the deep maroon border drapes effortlessly. Truly heirloom quality.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Related & Recently Viewed -->
+      <section class="mt-16 pt-12 border-t border-light-outline-subtle">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mb-8" data-design-text-token="headline-lg">Related &amp; Recently Viewed</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="../abhipray-product/ProductDetails.html" class="group flex flex-col gap-2">
+            <div class="aspect-[3/4] bg-light-surface-container-low rounded-sm overflow-hidden">
+              <img src="/images/Golden Muga Silk Saree.png" alt="Golden Muga Silk Saree" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom">
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Golden Muga Silk Saree</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted tabular-nums">₹32,000</p>
+          </a>
+          <a href="../abhipray-product/ProductDetails.html" class="group flex flex-col gap-2">
+            <div class="aspect-[3/4] bg-light-surface-container-low rounded-sm overflow-hidden">
+              <img src="/images/Red & White Pat Silk Mekhela Sador.png" alt="Red &amp; White Pat Mekhela Sador" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom">
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Red &amp; White Pat Mekhela Sador</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted tabular-nums">₹16,800</p>
+          </a>
+          <a href="../abhipray-product/ProductDetails.html" class="group flex flex-col gap-2">
+            <div class="aspect-[3/4] bg-light-surface-container-low rounded-sm overflow-hidden">
+              <img src="/images/Traditional Blouses.png" alt="Maroon Zari Pat Silk Blouse" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom">
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Maroon Zari Pat Silk Blouse</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted tabular-nums">₹3,850</p>
+          </a>
+          <a href="../abhipray-product/ProductDetails.html" class="group flex flex-col gap-2">
+            <div class="aspect-[3/4] bg-light-surface-container-low rounded-sm overflow-hidden">
+              <img src="/images/Traditional Accessories.png" alt="Jonbiri Crescent Pendant Set" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom">
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Jonbiri Crescent Pendant Set</h3>
+            <p class="font-body text-body-sm text-light-on-surface-muted tabular-nums">₹5,600</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Zoom Modal -->
+    <div id="zoom-modal" hidden class="fixed inset-0 z-50 bg-charcoal-black/85 flex items-center justify-center p-4">
+      <button id="zoom-close" type="button" aria-label="Close zoom" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+      <img id="zoom-img" src="/images/hero-mekhela.jpg" alt="Zoomed garment view" class="max-h-[901px] max-w-full object-contain rounded-sm" data-stitch-vh="max-h-[901px]===max-h-[88vh]">
+    </div>
+
+    <!-- Sticky Mobile Add to Cart -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface border-t border-light-outline-subtle px-4 py-3 flex items-center justify-between gap-4">
+      <div>
+        <span class="font-headline text-headline-sm text-light-on-surface tabular-nums block">₹28,500</span>
+        <span class="font-body text-body-sm text-light-on-surface-muted">Pure Muga Silk</span>
+      </div>
+      <a href="../abhipray-cart/CartWishlist.html" class="px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider">Add to Cart</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mainImg = document.getElementById('main-product-img');
+      const zoomImg = document.getElementById('zoom-img');
+      document.querySelectorAll('.thumb-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.thumb-btn').forEach(b => b.classList.replace('border-2', 'border'));
+          document.querySelectorAll('.thumb-btn').forEach(b => b.classList.replace('border-light-primary', 'border-light-outline-subtle'));
+          btn.classList.replace('border', 'border-2');
+          btn.classList.replace('border-light-outline-subtle', 'border-light-primary');
+          if (mainImg) mainImg.src = btn.dataset.src;
+          if (zoomImg) zoomImg.src = btn.dataset.src;
+        });
+      });
+
+      const zoomModal = document.getElementById('zoom-modal');
+      document.getElementById('zoom-open')?.addEventListener('click', () => zoomModal?.removeAttribute('hidden'));
+      document.getElementById('zoom-close')?.addEventListener('click', () => zoomModal?.setAttribute('hidden', ''));
+
+      let qty = 1;
+      const qtyVal = document.getElementById('qty-val');
+      document.getElementById('qty-minus')?.addEventListener('click', () => { if (qty > 1) { qty--; qtyVal.textContent = String(qty); } });
+      document.getElementById('qty-plus')?.addEventListener('click', () => { qty++; qtyVal.textContent = String(qty); });
+
+      document.getElementById('add-to-cart')?.addEventListener('click', function () {
+        const badge = document.getElementById('bag-count');
+        if (badge) badge.textContent = String(Number(badge.textContent) + qty);
+        this.textContent = 'Added to Cart';
+        setTimeout(() => { this.textContent = 'Add to Cart'; }, 1400);
+      });
+
+      document.getElementById('pin-form')?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const pin = document.getElementById('pin-input')?.value || '781001';
+        const res = document.getElementById('pin-result');
+        if (res) res.textContent = 'Estimated delivery to PIN ' + pin + ': 3–4 business days · Free Insured Shipping.';
+      });
+    })();
+  </script>
+
+
+</body></html>

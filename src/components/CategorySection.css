@@ -1,0 +1,135 @@
+.category-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 48px 88px;
+  background: #faf9f6;
+}
+
+.category-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e4e2e1;
+}
+
+.category-eyebrow {
+  color: #702c35;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.category-heading h2 {
+  margin: 8px 0 0;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 38px;
+  font-weight: 500;
+  color: #242424;
+}
+
+.view-collections {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #242424;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 40px;
+}
+
+.stitch-category-card {
+  display: flex;
+  flex-direction: column;
+  position: static;
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+  background: transparent;
+  text-decoration: none;
+  color: #242424;
+}
+
+.stitch-category-image-wrapper {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f0edeb;
+  margin-bottom: 12px;
+}
+
+.stitch-category-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.stitch-category-card:hover img {
+  transform: scale(1.04);
+}
+
+.stitch-category-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stitch-category-title h3 {
+  margin: 0;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.stitch-category-title svg {
+  flex-shrink: 0;
+  color: #777;
+}
+
+.stitch-category-card:hover .stitch-category-title {
+  color: #702c35;
+}
+
+.stitch-category-card p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: #777;
+}
+
+@media (max-width: 900px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .category-section {
+    padding: 55px 18px;
+  }
+
+  .category-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .category-heading h2 {
+    font-size: 30px;
+  }
+
+  .stitch-category-title h3 {
+    font-size: 19px;
+  }
+}
