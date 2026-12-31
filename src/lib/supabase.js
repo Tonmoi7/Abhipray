@@ -1,17 +1,14 @@
-
 import { createClient } from '@supabase/supabase-js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
-// Validate Supabase configuration
 export const supabaseConfigured = Boolean(
   supabaseUrl &&
   supabaseAnonKey &&
-  /^https?:\/\//i.test(supabaseUrl)
+  /^https:\/\/[a-zA-Z0-9-]+\.supabase\.co$/.test(supabaseUrl)
 )
 
-// Create Supabase client
 export const supabase = supabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
@@ -27,9 +24,8 @@ export const supabase = supabaseConfigured
     })
   : null
 
-// Configuration status
 if (!supabaseConfigured) {
-  console.error(
-    'Supabase is not configured. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
-  )
+  console.error('Supabase configuration missing or invalid.')
+  console.error('URL available:', Boolean(supabaseUrl))
+  console.error('Key available:', Boolean(supabaseAnonKey))
 }
