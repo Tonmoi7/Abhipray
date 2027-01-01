@@ -16,6 +16,18 @@ The reconciliation migration and `place-order` Edge Function have been applied/d
 - Sitemap and robots metadata for the GitHub Pages deployment.
 - Vitest, jsdom, and React Testing Library setup.
 
+## Production verification
+
+- Reconciliation migration applied to the linked production project.
+- `place-order` deployed and active with `verify_jwt=false`.
+- Sole existing authenticated account promoted to `admin`.
+- Live public catalog: 8 categories and 9 published products.
+- Live missing tables created and compatibility columns verified.
+- Live storage bucket and object policies created.
+- Invalid checkout probe returned HTTP 400 and created no order.
+- GitHub Pages workflow completed successfully.
+- Live homepage serves the newly built JavaScript bundle.
+
 ## Migration safety
 
 Six local migration files create or alter the production schema:
