@@ -118,8 +118,18 @@ function Footer() {
       setBusy(false)
       return
     }
-    const { error: saveError } = await supabase.from('newsletter_subscribers').insert({ email: email.trim().toLowerCase() })
-    if (saveError && saveError.code !== '23505') setError(saveError.message)
+    const normalizedEmail = email.trim().toLowerCase()
+    const { error: saveError } = await supabase.rpc('subscribe_newsletter', { p_email: normalizedEmail })
+    if (saveError) {
+      const { error: fallbackError } = await supabase
+        .from('newsletter_subscribers')
+        .insert({ email: normalizedEmail, subscribed_at: new Date().toISOString(), unsubscribed_at: null })
+      if (fallbackError && fallbackError.code !== '23505') setError(fallbackError.message)
+      else {
+        setMessage('Thank you for subscribing to ABHIPRAY.')
+        setEmail('')
+      }
+    }
     else {
       setMessage('Thank you for subscribing to ABHIPRAY.')
       setEmail('')
@@ -131,10 +141,9 @@ function Footer() {
       <div className="footer-brand">
         <Link className="brand" to="/"><BrandMark /><span>ABHIPRAY</span></Link>
         <p>The Elegance of Assam, Woven with Love. Authentic Assamese handloom Mekhela Sador, Muga, Pat, and Eri silk.</p>
-        <div className="social-links"><a href="#instagram" aria-label="ABHIPRAY on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".7" /></svg></a><a href="#facebook" aria-label="ABHIPRAY on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a></div>
       </div>
       <div><h2>Shop Categories</h2><Link to="/shop?category=mekhela">Mekhela Sador</Link><Link to="/shop?category=sarees">Assamese Silk Sarees</Link><Link to="/shop?fabric=Muga">Muga Silk Collection</Link><Link to="/shop?fabric=Pat">Pat Silk Collection</Link><Link to="/shop?category=eri">Eri Silk & Kurtis</Link></div>
-      <div><h2>Customer Care</h2><Link to="/about">About the Brand</Link><Link to="/contact">Contact Us</Link><Link to="/shipping-policy">Shipping Policy</Link><Link to="/return-policy">Return Policy</Link><Link to="/privacy-policy">Privacy Policy</Link></div>
+      <div><h2>Customer Care</h2><Link to="/about">About the Brand</Link><Link to="/contact">Contact Us</Link><Link to="/faq">Frequently Asked Questions</Link><Link to="/shipping-policy">Shipping Policy</Link><Link to="/return-policy">Return Policy</Link><Link to="/privacy-policy">Privacy Policy</Link></div>
       <div className="newsletter">
         <h2>Newsletter</h2>
         <p>Receive stories from Sualkuchi weavers and early access to new handloom weaves.</p>

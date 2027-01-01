@@ -1,1 +1,1 @@
-// TODO: Implement the checkout page.
+export { CheckoutPage as default } from './StorePages'

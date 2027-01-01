@@ -1,1 +1,1 @@
-// TODO: Implement the shop page.
+export { ShopPage as default } from './StorePages'

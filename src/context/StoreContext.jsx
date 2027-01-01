@@ -22,11 +22,85 @@ export function StoreProvider({ children }) {
   const [coupons, setCoupons] = useState(couponDefaults)
   const [catalog, setCatalog] = useState(products)
   const [categoryList, setCategoryList] = useState(seedCategories)
+  const [syncedUserId, setSyncedUserId] = useState(null)
+  const [accountListsLoaded, setAccountListsLoaded] = useState(false)
 
   useEffect(() => { window.localStorage.setItem('abhipray-cart-v1', JSON.stringify(cart)) }, [cart])
   useEffect(() => { window.localStorage.setItem('abhipray-wishlist-v1', JSON.stringify(wishlist)) }, [wishlist])
   useEffect(() => { window.localStorage.setItem('abhipray-orders-v1', JSON.stringify(orders)) }, [orders])
   useEffect(() => { window.localStorage.setItem('abhipray-coupon-v1', JSON.stringify(activeCoupon)) }, [activeCoupon])
+  useEffect(() => {
+    if (!supabase) return
+    let alive = true
+    supabase.auth.getUser().then(({ data }) => {
+      if (alive) {
+        setAccountListsLoaded(false)
+        setSyncedUserId(data?.user?.id ?? null)
+      }
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (alive) {
+        setAccountListsLoaded(false)
+        setSyncedUserId(session?.user?.id ?? null)
+        if (event === 'SIGNED_OUT') {
+          setCart([])
+          setWishlist([])
+        }
+      }
+    })
+    return () => { alive = false; subscription.unsubscribe() }
+  }, [])
+  useEffect(() => {
+    if (!supabase || !syncedUserId) return
+    let alive = true
+    async function loadAccountLists() {
+      const { data: cart } = await supabase.from('carts').select('id').eq('user_id', syncedUserId).maybeSingle()
+      if (!alive) return
+      if (cart?.id) {
+        const { data: lines } = await supabase.from('cart_items').select('product_id,variant,color,quantity').eq('cart_id', cart.id)
+        if (alive && lines) {
+          setCart(lines.map((line) => ({
+            key: `${line.product_id}:${line.variant}:${line.color}`,
+            productId: line.product_id,
+            quantity: line.quantity,
+            variant: line.variant,
+            color: line.color,
+          })))
+        }
+      }
+      const { data: wishlist } = await supabase.from('wishlist_items').select('product_id,wishlists!inner(user_id)').eq('wishlists.user_id', syncedUserId)
+      if (alive && wishlist) setWishlist(wishlist.map((line) => line.product_id))
+      if (alive) setAccountListsLoaded(true)
+    }
+    loadAccountLists()
+    return () => { alive = false }
+  }, [syncedUserId])
+  useEffect(() => {
+    if (!supabase || !syncedUserId || !accountListsLoaded) return
+    let alive = true
+    async function syncCart() {
+      const { data: cart, error: cartError } = await supabase.from('carts').upsert({ user_id: syncedUserId }, { onConflict: 'user_id' }).select('id').single()
+      if (!alive || cartError || !cart?.id) return
+      await supabase.from('cart_items').delete().eq('cart_id', cart.id)
+      const lines = cartItems.map((item) => ({ cart_id: cart.id, product_id: item.productId, variant: item.variant, color: item.color, quantity: item.quantity }))
+      if (lines.length) await supabase.from('cart_items').insert(lines)
+    }
+    const cartItems = cart
+    syncCart()
+    return () => { alive = false }
+  }, [cart, syncedUserId, accountListsLoaded])
+  useEffect(() => {
+    if (!supabase || !syncedUserId || !accountListsLoaded) return
+    let alive = true
+    async function syncWishlist() {
+      const { data: list, error } = await supabase.from('wishlists').upsert({ user_id: syncedUserId }, { onConflict: 'user_id' }).select('id').single()
+      if (!alive || error || !list?.id) return
+      await supabase.from('wishlist_items').delete().eq('wishlist_id', list.id)
+      if (wishlist.length) await supabase.from('wishlist_items').insert(wishlist.map((productId) => ({ wishlist_id: list.id, product_id: productId })))
+    }
+    syncWishlist()
+    return () => { alive = false }
+  }, [wishlist, syncedUserId, accountListsLoaded])
   useEffect(() => {
     if (!supabase) return
     let alive = true
@@ -82,8 +156,10 @@ export function StoreProvider({ children }) {
           price: Number(row.price),
           compareAt: row.compare_at === null ? seed?.compareAt : Number(row.compare_at),
           stock: row.stock,
-          image: seed?.image ?? localImageForProduct(row),
-          gallery: seed?.gallery ?? (gallery.length ? [seed?.image ?? localImageForProduct(row)] : [seed?.image ?? localImageForProduct(row)]),
+          image: row.image_url || seed?.image || localImageForProduct(row),
+          gallery: gallery.length
+            ? gallery
+            : seed?.gallery ?? [row.image_url || seed?.image || localImageForProduct(row)],
           variants: productVariants.length ? productVariants.map((variant) => variant.name) : seed?.variants ?? [],
           variantStock: productVariants,
           featured: row.featured ?? seed?.featured ?? false,
@@ -91,7 +167,10 @@ export function StoreProvider({ children }) {
         }
       }))
       if (categoryResult.data?.length) setCategoryList(categoryResult.data.map((category) => ({
-        slug: category.slug, name: category.name, description: category.description, image: localImageForCategory(category.slug),
+        slug: category.slug,
+        name: category.name,
+        description: category.description,
+        image: category.image_url || localImageForCategory(category.slug),
       })))
     }
     loadCatalog()

@@ -1,1 +1,1 @@
-// TODO: Implement the home page.
+export { HomePage as default } from './StorePages'

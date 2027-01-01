@@ -38,6 +38,8 @@ jobs:
           GITHUB_PAGES: 'true'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_COD_ENABLED: ${{ secrets.VITE_COD_ENABLED }}
+          VITE_COD_ALLOWED_STATES: ${{ secrets.VITE_COD_ALLOWED_STATES }}
 
       - name: Add SPA fallback
         run: |

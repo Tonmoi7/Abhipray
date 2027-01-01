@@ -1,1 +1,1 @@
-// TODO: Configure the API client.
+export { supabase, supabaseConfigured } from '../lib/supabase'

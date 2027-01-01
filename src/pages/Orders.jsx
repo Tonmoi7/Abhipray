@@ -1,1 +1,1 @@
-// TODO: Implement the orders page.
+export { AccountPage as default } from './AccountPages'

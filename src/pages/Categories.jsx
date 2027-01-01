@@ -1,1 +1,1 @@
-// TODO: Implement the categories page.
+export { ShopPage as default } from './StorePages'

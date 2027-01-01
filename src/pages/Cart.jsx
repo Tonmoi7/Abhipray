@@ -1,1 +1,1 @@
-// TODO: Implement the cart page.
+export { CartPage as default } from './StorePages'

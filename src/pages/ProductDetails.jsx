@@ -1,1 +1,1 @@
-// TODO: Implement the product details page.
+export { ProductPage as default } from './StorePages'

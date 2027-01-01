@@ -3,11 +3,17 @@ import { createClient } from '@supabase/supabase-js'
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
-export const supabaseConfigured = Boolean(
-  supabaseUrl &&
-  supabaseAnonKey &&
-  /^https:\/\/[a-zA-Z0-9-]+\.supabase\.co$/.test(supabaseUrl)
-)
+let validSupabaseUrl = false
+if (supabaseUrl) {
+  try {
+    const parsedUrl = new URL(supabaseUrl)
+    validSupabaseUrl = parsedUrl.protocol === 'https:' && Boolean(parsedUrl.hostname)
+  } catch {
+    validSupabaseUrl = false
+  }
+}
+
+export const supabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey && validSupabaseUrl)
 
 export const supabase = supabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey, {

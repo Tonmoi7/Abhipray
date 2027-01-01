@@ -1,7 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
+const allowedOrigin = Deno.env.get('STOREFRONT_ORIGIN') ?? 'https://tonmoi7.github.io'
 const corsHeaders = {
-  'Access-Control-Allow-Origin': Deno.env.get('STOREFRONT_ORIGIN') ?? '*',
+  'Access-Control-Allow-Origin': allowedOrigin,
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
@@ -67,13 +68,79 @@ Deno.serve(async (request) => {
   const authorization = request.headers.get('Authorization')
   let userId: string | null = null
   if (authorization) {
-    const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authorization } } })
-    const { data: userData, error: userError } = await userClient.auth.getUser()
-    if (userError || !userData.user) return response({ error: 'Your sign-in session is invalid. Sign in again or continue as guest.' }, 401)
-    userId = userData.user.id
+    const bearer = authorization.replace(/^Bearer\s+/i, '').trim()
+    if (bearer && bearer !== anonKey) {
+      const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authorization } } })
+      const { data: userData, error: userError } = await userClient.auth.getUser()
+      if (userError || !userData.user) return response({ error: 'Your sign-in session is invalid. Sign in again or continue as guest.' }, 401)
+      userId = userData.user.id
+    }
   }
 
   const serviceClient = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } })
+  const idempotencyKey = typeof payload.idempotency_key === 'string'
+    ? payload.idempotency_key.trim().slice(0, 128)
+    : ''
+  if (idempotencyKey) {
+    const { data: existingRequest, error: lookupError } = await serviceClient
+      .from('order_checkout_requests')
+      .select('order_id')
+      .eq('idempotency_key', idempotencyKey)
+      .maybeSingle()
+    if (!lookupError && existingRequest?.order_id) {
+      const { data: existingOrder } = await serviceClient
+        .from('orders')
+        .select('*, order_items(*)')
+        .eq('id', existingRequest.order_id)
+        .maybeSingle()
+      if (existingOrder) return response({
+        order: {
+          id: existingOrder.id,
+          order_number: existingOrder.order_number,
+          status: existingOrder.status,
+          payment_status: existingOrder.payment_status,
+          total_amount: existingOrder.total_amount,
+          shipping_method: existingOrder.shipping_method,
+          created_at: existingOrder.created_at,
+          items: existingOrder.order_items ?? [],
+        },
+      })
+    }
+    if (!lookupError && !existingRequest) {
+      const { error: reservationError } = await serviceClient.from('order_checkout_requests').insert({
+        idempotency_key: idempotencyKey,
+        user_id: userId,
+        guest_email: userId ? null : email,
+      })
+      if (reservationError) {
+        const { data: concurrentRequest } = await serviceClient
+          .from('order_checkout_requests')
+          .select('order_id')
+          .eq('idempotency_key', idempotencyKey)
+          .maybeSingle()
+        if (concurrentRequest?.order_id) {
+          const { data: existingOrder } = await serviceClient
+            .from('orders')
+            .select('*, order_items(*)')
+            .eq('id', concurrentRequest.order_id)
+            .maybeSingle()
+          if (existingOrder) return response({
+            order: {
+              id: existingOrder.id,
+              order_number: existingOrder.order_number,
+              status: existingOrder.status,
+              payment_status: existingOrder.payment_status,
+              total_amount: existingOrder.total_amount,
+              shipping_method: existingOrder.shipping_method,
+              created_at: existingOrder.created_at,
+              items: existingOrder.order_items ?? [],
+            },
+          })
+        }
+        return response({ error: 'This order request is already being processed.' }, 409)
+      }
+    }
+  }
   const normalizedAddress = {
     ...address,
     fullName,
@@ -93,6 +160,12 @@ Deno.serve(async (request) => {
   if (error) {
     console.error('Secure order creation failed:', error.message)
     return response({ error: error.message }, 400)
+  }
+  if (idempotencyKey && data?.id) {
+    await serviceClient
+      .from('order_checkout_requests')
+      .update({ order_id: data.id })
+      .eq('idempotency_key', idempotencyKey)
   }
   return response({ order: data })
 })

@@ -300,6 +300,15 @@ const policies = {
       ],
     ],
   },
+  faq: {
+    title: 'Frequently Asked Questions',
+    sections: [
+      ['How is availability calculated?', 'Product and variant availability is based on current stock recorded in the ABHIPRAY Supabase catalog. Out-of-stock options cannot be added to the bag.'],
+      ['How does Cash on Delivery work?', 'COD is displayed only for configured delivery regions. Eligibility is also checked again by the secure order service before an order is accepted.'],
+      ['How can I review a purchase?', 'A review becomes available after the signed-in customer’s order is marked delivered. Submitted reviews remain pending until an administrator approves them.'],
+      ['How are returns handled?', 'Signed-in customers may submit a return request for an order. The request is subject to administrator review and the approved store return policy.'],
+    ],
+  },
 }
 
 export function PolicyPage() {

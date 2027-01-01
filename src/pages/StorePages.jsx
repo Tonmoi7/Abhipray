@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Check, ChevronRight, Heart, Minus, Plus, Search, ShoppingBag, Star, ZoomIn } from 'lucide-react'
 import { useStore } from '../hooks/useStore'
 import { useAuth } from '../hooks/useAuth'
 import { supabase, supabaseConfigured } from '../lib/supabase'
+import { placeCodOrder } from '../services/orderService'
 
 const money = (amount) => `₹${Number(amount || 0).toLocaleString('en-IN')}`
 const benefits = [
@@ -49,6 +50,23 @@ function SectionHeading({ eyebrow, title, action, to = '/shop' }) {
 
 export function HomePage() {
   const { catalog, categoryList } = useStore()
+  const [approvedReviews, setApprovedReviews] = useState([])
+  useEffect(() => {
+    if (!supabase) return
+    let active = true
+    supabase
+      .from('product_reviews')
+      .select('id,rating,body,created_at,profiles(full_name)')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false })
+      .limit(3)
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) console.error('Unable to load customer testimonials:', error.message)
+        else setApprovedReviews(data ?? [])
+      })
+    return () => { active = false }
+  }, [])
   return <div className="home-page">
     <section className="hero">
      <img
@@ -82,11 +100,10 @@ export function HomePage() {
     </section>
     <section className="promo-banner"><img src={catalog[3]?.image} alt="" loading="lazy" /><div className="promo-shade" /><div><span className="eyebrow">Festive & Bridal Trousseau</span><h2>Celebrate Your Heritage in Style.</h2><Link to="/shop?category=mekhela" className="button-primary">Explore the Collection</Link></div></section>
     <section className="page-wrap promise-section" id="why-abhipray"><div className="center-heading"><span className="eyebrow">The ABHIPRAY Promise</span><h2>Why Choose ABHIPRAY?</h2></div><div className="benefit-grid">{benefits.map(([title, detail], i) => <article key={title}><span className="benefit-symbol">{['✧', '◈', '⌘', '✦', '◇', '↗'][i]}</span><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
-    <section className="testimonials"><div className="page-wrap"><div className="center-heading"><span className="eyebrow">Cherished By Our Patrons</span><h2>Customer Testimonials</h2></div><div className="testimonial-grid">
-      <blockquote><div className="stars" aria-label="5 out of 5 stars"><Star /><Star /><Star /><Star /><Star /></div><p>“The golden sheen of my Muga Mekhela Sador feels heirloom-grade. Wearing it for my sister's wedding in Jorhat brought everyone to tears.”</p><footer><strong>Ananya Baruah</strong><span>Guwahati, Assam</span></footer></blockquote>
-      <blockquote><div className="stars" aria-label="5 out of 5 stars"><Star /><Star /><Star /><Star /><Star /></div><p>“Finally a luxury storefront dedicated exclusively to Assamese handloom. The Red and White Pat Silk Mekhela Sador arrived impeccably finished.”</p><footer><strong>Prarthana Kalita</strong><span>Bengaluru, Karnataka</span></footer></blockquote>
-      <blockquote><div className="stars" aria-label="5 out of 5 stars"><Star /><Star /><Star /><Star /><Star /></div><p>“I gifted the Eri Silk tunic set to my mother and she adored the natural texture. ABHIPRAY feels like a true custodian of our craft.”</p><footer><strong>Meenakshi Phukan</strong><span>New Delhi</span></footer></blockquote>
-    </div></div></section>
+    <section className="testimonials"><div className="page-wrap"><div className="center-heading"><span className="eyebrow">Cherished By Our Patrons</span><h2>Customer Testimonials</h2></div>{approvedReviews.length ? <div className="testimonial-grid">{approvedReviews.map((review) => <blockquote key={review.id}>
+      <div className="stars" aria-label={`${review.rating} out of 5 stars`}>{Array.from({ length: 5 }, (_, index) => <Star key={index} fill={index < review.rating ? 'currentColor' : 'none'} />)}</div>
+      <p>“{review.body}”</p><footer><strong>{review.profiles?.full_name || 'Verified customer'}</strong><span>Verified purchase</span></footer>
+    </blockquote>)}</div> : <p className="section-intro">Customer reviews will appear here after moderation.</p>}</div></section>
   </div>
 }
 
@@ -176,6 +193,24 @@ export function ProductPage() {
   const [pinMessage, setPinMessage] = useState('')
   const [zoom, setZoom] = useState(false)
   const [added, setAdded] = useState(false)
+  const [remoteReviews, setRemoteReviews] = useState([])
+  useEffect(() => {
+    if (!supabase || !slug) return
+    let active = true
+    supabase
+      .from('product_reviews')
+      .select('id,product_id,rating,body,status,created_at,profiles(full_name)')
+      .eq('status', 'approved')
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) console.error('Unable to load approved reviews:', error.message)
+        else setRemoteReviews((data ?? []).filter((review) => {
+          const rowProduct = catalog.find((entry) => entry.slug === slug)
+          return rowProduct ? String(review.product_id ?? '') === String(rowProduct.id) : false
+        }))
+      })
+    return () => { active = false }
+  }, [slug, catalog])
   const navigate = useNavigate()
   if (!product) return <main className="page-wrap"><h1>Weave not found</h1><Link to="/shop">Return to the collection</Link></main>
   const photos = product.gallery ?? [product.image]
@@ -206,7 +241,19 @@ export function ProductPage() {
         <div className="craft-details"><h2>Description</h2><p>{product.description ?? `${product.descriptionShort}. Handwoven by master artisans in Assam using traditional motifs and techniques.`}</p><dl><div><dt>Fabric</dt><dd>{product.weave ?? product.fabric}</dd></div><div><dt>Weave Origin</dt><dd>{product.origin ?? 'Assam, India'}</dd></div><div><dt>Mekhela / Sador Length</dt><dd>{product.length ?? 'Traditional handloom sizing'}</dd></div><div><dt>Care</dt><dd>{product.care ?? 'Follow garment care label'}</dd></div></dl></div>
       </section>
     </div>
-    <section className="review-section" id="reviews"><div className="section-heading"><div><span className="eyebrow">Verified Patrons</span><h2>Customer Reviews</h2></div><Link to="/account/reviews" className="button-outline">Write a Review</Link></div><div className="review-grid"><article><strong>Ananya Baruah · Guwahati</strong><span className="review-date">12 Dec 2026</span><div className="stars"><Star /><Star /><Star /><Star /><Star /></div><p>The natural golden sheen of the Muga silk is extraordinary. Arrived in a breathable cotton garment bag with Silk Mark certification.</p></article><article><strong>Kasturi Saikia · Jorhat</strong><span className="review-date">04 Dec 2026</span><div className="stars"><Star /><Star /><Star /><Star /><Star /></div><p>Crisp motifs and the deep maroon border drapes effortlessly. Truly heirloom quality.</p></article></div></section>
+    <section className="review-section" id="reviews">
+      <div className="section-heading"><div><span className="eyebrow">Verified Patrons</span><h2>Customer Reviews</h2></div><Link to="/account/reviews" className="button-outline">Write a Review</Link></div>
+      {remoteReviews.length ? <div className="review-grid">{remoteReviews.map((review) => (
+        <article key={review.id}>
+          <strong>{review.profiles?.full_name || 'Verified customer'}</strong>
+          <span className="review-date">{new Date(review.created_at).toLocaleDateString('en-IN')}</span>
+          <div className="stars" aria-label={`${review.rating} out of 5 stars`}>
+            {Array.from({ length: 5 }, (_, index) => <Star key={index} fill={index < review.rating ? 'currentColor' : 'none'} />)}
+          </div>
+          <p>{review.body}</p>
+        </article>
+      ))}</div> : <div className="empty-state"><p>No approved reviews are available for this weave yet.</p></div>}
+    </section>
     <section className="related-section"><SectionHeading eyebrow="Sualkuchi Master Looms" title="Related & Recently Viewed" action="Shop All" /><div className="product-grid">{catalog.filter((entry) => entry.id !== product.id && entry.category === product.category).slice(0, 4).map((entry) => <ProductCard key={entry.id} product={entry} />)}</div></section>
     {zoom && <div className="zoom-modal" role="dialog" aria-modal="true" aria-label="Zoomed product image" onClick={() => setZoom(false)}><button aria-label="Close zoom">×</button><img src={selectedImage} alt={product.name} /></div>}
     <div className="mobile-product-bar"><div><strong>{money(product.price)}</strong><span>{product.fabric}</span></div><button className="button-primary" disabled={!product.stock} onClick={() => onAdd()}>Add to Cart</button></div>
@@ -261,6 +308,8 @@ const allowedCodStates = (import.meta.env.VITE_COD_ALLOWED_STATES || 'Assam,Delh
 export function CheckoutPage() {
   const [step, setStep] = useState(1)
   const [address, setAddress] = useState(initialAddress)
+  const [savedAddresses, setSavedAddresses] = useState([])
+  const [savedAddressId, setSavedAddressId] = useState('')
   const [shipping, setShipping] = useState('standard')
   const [payment, setPayment] = useState('cod')
   const [error, setError] = useState('')
@@ -268,6 +317,51 @@ export function CheckoutPage() {
   const [busy, setBusy] = useState(false)
   const { user } = useAuth()
   const { items, total, shipping: standardShipping, activeCoupon, clearCart, setOrders } = useStore()
+  const submissionRef = useRef(false)
+  const idempotencyKeyRef = useRef(
+    typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `cod-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  )
+  useEffect(() => {
+    if (!supabase || !user) {
+      return
+    }
+    let active = true
+    supabase
+      .from('addresses')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('is_default', { ascending: false })
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) {
+          setError(error.message)
+          return
+        }
+        setSavedAddresses(data ?? [])
+      })
+    return () => { active = false }
+  }, [user])
+
+  function selectSavedAddress(addressId) {
+    setSavedAddressId(addressId)
+    const selected = savedAddresses.find((entry) => entry.id === addressId)
+    if (!selected) return
+    setAddress((current) => ({
+      ...current,
+      fullName: selected.full_name,
+      email: user?.email || current.email,
+      phone: selected.phone,
+      pin: selected.postal_code,
+      state: selected.state,
+      district: selected.district,
+      city: selected.city,
+      street: selected.street,
+      landmark: selected.landmark || '',
+      addressType: selected.label || 'Home',
+    }))
+  }
   const shippingAmount = shipping === 'express' ? 350 : standardShipping
   const checkoutTotal = total - standardShipping + shippingAmount
   const navigate = useNavigate()
@@ -275,6 +369,33 @@ export function CheckoutPage() {
   function updateAddress(event) {
     const { name, value } = event.target
     setAddress((current) => ({ ...current, [name]: value }))
+  }
+  async function saveCheckoutAddressAndContinue(event) {
+    event.preventDefault()
+    setError('')
+    if (supabase && user) {
+      if (savedAddresses.length === 0) {
+        await supabase.from('addresses').update({ is_default: false }).eq('user_id', user.id)
+      }
+      const { error: saveError } = await supabase.from('addresses').insert({
+        user_id: user.id,
+        full_name: address.fullName.trim(),
+        phone: address.phone.replace(/\D/g, '').slice(-10),
+        street: address.street.trim(),
+        landmark: address.landmark.trim() || null,
+        city: address.city.trim(),
+        district: address.district.trim(),
+        state: address.state.trim(),
+        postal_code: address.pin.trim(),
+        label: address.addressType,
+        is_default: savedAddresses.length === 0,
+      })
+      if (saveError) {
+        setError(saveError.message)
+        return
+      }
+    }
+    nextStep(3)
   }
   function nextStep(next) {
     setError('')
@@ -298,9 +419,12 @@ export function CheckoutPage() {
   }
   async function placeOrder() {
     if (!items.length) { setError('Your bag is empty. Add a product before placing an order.'); return }
+    if (submissionRef.current) return
+    submissionRef.current = true
     setBusy(true)
     setError('')
     const payload = {
+      idempotency_key: idempotencyKeyRef.current,
       items: items.map((item) => ({ product_id: item.productId, quantity: item.quantity, variant: item.variant, color: item.color })),
       address,
       shipping_method: shipping,
@@ -308,25 +432,20 @@ export function CheckoutPage() {
       coupon_code: activeCoupon?.code ?? null,
     }
     let order
-    if (supabaseConfigured) {
-      const { data, error: fnError } = await supabase.functions.invoke('place-order', { body: payload })
-      if (fnError || data?.error) {
-        setError(fnError?.message ?? data.error)
-        setBusy(false)
-        return
-      }
-      order = data.order
-    } else {
-      order = {
-        id: `ABH-LOCAL-${Date.now().toString(36).toUpperCase()}`,
-        created_at: new Date().toISOString(),
-        total_amount: checkoutTotal,
-        payment_status: 'due_on_delivery',
-        status: 'placed',
-        shipping_method: shipping,
-        items: items.map((item) => ({ name: item.product.name, quantity: item.quantity, price: item.product.price })),
-      }
+    if (!supabaseConfigured || !supabase) {
+      setError('Secure checkout is unavailable until Supabase is configured.')
+      setBusy(false)
+      return
     }
+    try {
+      order = await placeCodOrder(payload)
+    } catch (orderError) {
+      submissionRef.current = false
+      setError(orderError?.message ?? 'The order could not be confirmed.')
+      setBusy(false)
+      return
+    }
+    submissionRef.current = false
     setOrders((current) => [order, ...current])
     setConfirmed(order)
     clearCart()
@@ -339,7 +458,14 @@ export function CheckoutPage() {
     <nav className="checkout-steps" aria-label="Checkout steps">{stepNames.map((name, index) => <button key={name} className={step >= index + 1 ? 'active' : ''} onClick={() => index + 1 < step && setStep(index + 1)} disabled={index + 1 > step}>{index + 1}. {name}</button>)}</nav>
     <div className="checkout-layout"><div className="checkout-content">
       {step === 1 && <section className="checkout-panel"><h1>Step 1: Account or Guest Checkout</h1><div className="account-step-grid"><form onSubmit={(event) => { event.preventDefault(); navigate('/login?redirect=%2Fcheckout') }}><h2>Sign In to ABHIPRAY</h2><label className="form-label">Email address<input className="form-control" type="email" autoComplete="email" value={address.email} onChange={(event) => setAddress((old) => ({ ...old, email: event.target.value }))} required /></label><p className="muted">Continue with your ABHIPRAY account to use saved delivery addresses.</p><button className="button-primary">Sign In & Continue</button></form><div><h2>Continue as Guest</h2><p>Checkout swiftly without creating an account. You can save your details after placing the order.</p><label className="form-label">Email for order updates<input className="form-control" type="email" required value={address.email} onChange={(event) => setAddress((old) => ({ ...old, email: event.target.value }))} /></label><button className="button-secondary" onClick={() => nextStep(2)}>Continue as Guest</button></div></div></section>}
-      {step === 2 && <section className="checkout-panel"><h1>Step 2: Delivery Address</h1><form className="form-grid" onSubmit={(event) => { event.preventDefault(); nextStep(3) }}>
+      {step === 2 && <section className="checkout-panel"><h1>Step 2: Delivery Address</h1>
+        {user && savedAddresses.length > 0 && <label className="form-label">Use a saved address
+          <select className="form-control" value={savedAddressId} onChange={(event) => selectSavedAddress(event.target.value)}>
+            <option value="">Enter a new address</option>
+            {savedAddresses.map((saved) => <option key={saved.id} value={saved.id}>{saved.full_name} · {saved.street}, {saved.city}</option>)}
+          </select>
+        </label>}
+        <form className="form-grid" onSubmit={saveCheckoutAddressAndContinue}>
         {[['fullName', 'Full Name', 'text'], ['email', 'Email Address', 'email'], ['phone', 'Mobile Number', 'tel'], ['pin', 'PIN Code', 'text'], ['state', 'State', 'text'], ['district', 'District', 'text'], ['city', 'City', 'text'], ['street', 'House Number & Street Address', 'text'], ['landmark', 'Landmark', 'text']].map(([name, label, type]) => <label className={`form-label ${name === 'street' || name === 'landmark' ? 'full-span' : ''}`} key={name}>{label}<input className="form-control" name={name} type={type} required={name !== 'landmark'} maxLength={name === 'pin' ? 6 : undefined} value={address[name]} onChange={updateAddress} /></label>)}
         <div className="address-controls full-span"><div><label><input type="radio" name="addressType" value="Home" checked={address.addressType === 'Home'} onChange={updateAddress} /> Home</label><label><input type="radio" name="addressType" value="Office" checked={address.addressType === 'Office'} onChange={updateAddress} /> Office</label></div><button className="button-primary">Save & Continue</button></div>
       </form></section>}

@@ -479,3 +479,59 @@
   .coupon-grid article > div span { font-size: 9px; }
   .home-mobile-nav a { font-size: 8px; }
 }
+
+.admin-layout { min-height: calc(100vh - 110px); display: grid; grid-template-columns: 230px minmax(0,1fr); background: #f7f4ee; }
+.admin-sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 22px 14px; color: #fff; background: #242424; }
+.admin-brand { margin: 4px 10px 24px; color: #fff; font: 500 20px 'Crimson Pro', Georgia, serif; letter-spacing: .12em; text-decoration: none; }
+.admin-brand small { display: block; margin-top: 4px; color: #d3bb89; font: 9px Georgia, serif; letter-spacing: .18em; text-transform: uppercase; }
+.admin-sidebar nav { display: grid; gap: 4px; }
+.admin-sidebar nav a, .admin-logout { min-height: 42px; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; border-radius: 3px; color: #dcd6c9; background: transparent; text-decoration: none; font-size: 12px; }
+.admin-sidebar nav a.active, .admin-sidebar nav a:hover { color: #fff; background: #702c35; }
+.admin-logout { margin-top: auto; border-top: 1px solid #ffffff1f; border-radius: 0; color: #e8d2d4; }
+.admin-content { min-width: 0; }
+.admin-topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 28px; border-bottom: 1px solid var(--line); background: #fff; }
+.admin-topbar > div { display: grid; gap: 2px; }
+.admin-topbar span { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+.admin-topbar strong { font-size: 12px; }
+.admin-page { max-width: 1180px; margin: auto; padding: 28px; }
+.admin-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.admin-page-heading h1 { margin: 5px 0 0; font: 500 34px 'Crimson Pro', Georgia, serif; }
+.admin-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+.admin-stats article { display: grid; gap: 8px; padding: 18px; border: 1px solid var(--line); background: #fff; }
+.admin-stats span { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+.admin-stats strong { font: 500 26px 'Crimson Pro', Georgia, serif; }
+.admin-panel { margin-bottom: 16px; padding: 18px; border: 1px solid var(--line); background: #fff; }
+.admin-panel h2 { margin: 0 0 14px; font: 500 22px 'Crimson Pro', Georgia, serif; }
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.admin-table th { padding: 10px 8px; border-bottom: 1px solid var(--line-dark); color: var(--muted); text-align: left; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
+.admin-table td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.admin-table td small { display: block; margin-top: 3px; color: var(--muted); }
+.admin-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.admin-form label { display: grid; gap: 7px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.admin-form input, .admin-form select, .admin-form textarea, .admin-search, .admin-select, .admin-input { min-height: 40px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 12px/1.4 Inter, sans-serif; }
+.admin-form textarea { resize: vertical; }
+.admin-form .full-span { grid-column: 1/-1; }
+.admin-checkbox { display:flex!important; grid-template-columns: auto 1fr; align-items:center; }
+.admin-checkbox input { min-height:auto; }
+.admin-search { width: min(280px,100%); }
+.stock-input { width:75px; }
+.status-toggle { padding:7px 9px; border:1px solid var(--line); background:#fff; font-size:10px; }
+.status-toggle.on { color:var(--success); border-color:#a9c3ac; }
+
+@media (max-width:760px) {
+  .admin-layout { grid-template-columns:1fr; }
+  .admin-sidebar { position:relative; width:100%; height:auto; padding:12px; }
+  .admin-brand { margin:0 4px 10px; }
+  .admin-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-logout { margin-top:8px; }
+  .admin-topbar { padding:0 16px; }
+  .admin-topbar .button-outline { min-height:36px; padding:8px 10px; font-size:8px; }
+  .admin-page { padding:18px 12px; }
+  .admin-page-heading { align-items:flex-start; }
+  .admin-page-heading h1 { font-size:28px; }
+  .admin-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-form { grid-template-columns:1fr; }
+  .admin-form .full-span { grid-column:auto; }
+  .admin-search { width:180px; }
+}

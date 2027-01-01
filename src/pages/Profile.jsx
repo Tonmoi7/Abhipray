@@ -1,1 +1,1 @@
-// TODO: Implement the profile page.
+export { AccountPage as default } from './AccountPages'

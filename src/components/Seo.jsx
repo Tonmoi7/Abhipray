@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useStore } from '../hooks/useStore'
+import { appUrl } from '../lib/navigation'
 
 const pageMeta = {
   '/': ['ABHIPRAY — The Elegance of Assam, Woven with Love', 'Discover authentic Assamese handloom, Muga, Pat and Eri silk Mekhela Sador, sarees and ethnic fashion.'],
@@ -31,7 +32,14 @@ export default function Seo() {
       tag.setAttribute(attribute, value)
     }
     setMeta('meta[name="description"]', 'name', 'description')
-    document.head.querySelector('meta[property="og:image"]').setAttribute('content', new URL(product?.image ?? `${import.meta.env.BASE_URL}images/hero-mekhela.jpg`, window.location.origin).href)
+    document.head.querySelector('meta[name="description"]').setAttribute('content', description)
+    setMeta('meta[property="og:url"]', 'property', 'og:url')
+    document.head.querySelector('meta[property="og:url"]').setAttribute('content', appUrl(pathname))
+    setMeta('meta[property="og:image"]', 'property', 'og:image')
+    document.head.querySelector('meta[property="og:image"]').setAttribute(
+      'content',
+      new URL(product?.image ?? `${import.meta.env.BASE_URL}images/hero-mekhela.jpg`, window.location.origin).href,
+    )
     setMeta('meta[property="og:title"]', 'property', 'og:title')
     document.head.querySelector('meta[property="og:title"]').setAttribute('content', title)
     setMeta('meta[property="og:description"]', 'property', 'og:description')
@@ -39,7 +47,7 @@ export default function Seo() {
     setMeta('meta[property="og:type"]', 'property', 'og:type')
     document.head.querySelector('meta[property="og:type"]').setAttribute('content', product ? 'product' : 'website')
     setMeta('meta[property="og:image"]', 'property', 'og:image')
-    document.head.querySelector('meta[property="og:image"]').setAttribute('content', product?.image ?? `${window.location.origin}/images/hero-mekhela.jpg`)
+    document.head.querySelector('meta[property="og:image"]').setAttribute('content', product?.image ?? new URL(`${import.meta.env.BASE_URL}images/hero-mekhela.jpg`, window.location.origin).href)
     setMeta('meta[name="robots"]', 'name', 'robots')
     document.head.querySelector('meta[name="robots"]').setAttribute('content', pathname.startsWith('/account') || ['/cart', '/wishlist', '/checkout', '/login', '/register', '/reset-password'].includes(pathname) ? 'noindex,nofollow' : 'index,follow')
     let productSchema = document.head.querySelector('#product-structured-data')
@@ -82,7 +90,7 @@ export default function Seo() {
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    canonical.href = `${window.location.origin}${pathname}`
+    canonical.href = appUrl(pathname)
   }, [pathname, catalog])
   return null
 }

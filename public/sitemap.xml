@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://abhipray.example/</loc></url>
-  <url><loc>https://abhipray.example/shop</loc></url>
-  <url><loc>https://abhipray.example/about</loc></url>
-  <url><loc>https://abhipray.example/contact</loc></url>
-  <url><loc>https://abhipray.example/privacy-policy</loc></url>
-  <url><loc>https://abhipray.example/terms</loc></url>
-  <url><loc>https://abhipray.example/shipping-policy</loc></url>
-  <url><loc>https://abhipray.example/return-policy</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/shop</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/about</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/contact</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/faq</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/privacy-policy</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/terms</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/shipping-policy</loc></url>
+  <url><loc>https://tonmoi7.github.io/Abhipray/return-policy</loc></url>
 </urlset>
